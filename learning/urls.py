@@ -74,5 +74,10 @@ path(
     views.profile,
     name='profile'
 ),
+path(
+    'rate-resource/<int:resource_id>/<int:score>/',
+    views.rate_resource,
+    name='rate-resource'
+),
 ]
 

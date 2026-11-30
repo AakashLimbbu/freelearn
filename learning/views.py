@@ -1,8 +1,8 @@
 from django.shortcuts import render, redirect
 from django.shortcuts import render
+from django.db.models import Avg
 
-
-from .models import Bookmark
+from .models import Bookmark, Rating
 def save_resource(request, resource_id):
 
     resource = Resource.objects.get(
@@ -255,13 +255,22 @@ def reject_resource(request, resource_id):
     return redirect('/admin-resources/')
 def resource_detail(request, resource_id):
 
-    resource = Resource.objects.get(id=resource_id)
+    resource = Resource.objects.get(
+        id=resource_id
+    )
+
+    average_rating = Rating.objects.filter(
+        resource=resource
+    ).aggregate(
+        Avg('rating')
+    )['rating__avg']
 
     return render(
         request,
         'learning/resource_detail.html',
         {
-            'resource': resource
+            'resource': resource,
+            'average_rating': average_rating
         }
     )
 def edit_resource(request, resource_id):
@@ -322,5 +331,32 @@ def profile(request):
         {
             'user': user
         }
+    )
+def rate_resource(request, resource_id, score):
+
+    resource = Resource.objects.get(
+        id=resource_id
+    )
+
+    existing_rating = Rating.objects.filter(
+        user_name=request.session.get('user_name'),
+        resource=resource
+    ).first()
+
+    if existing_rating:
+
+        existing_rating.rating = score
+        existing_rating.save()
+
+    else:
+
+        Rating.objects.create(
+            user_name=request.session.get('user_name'),
+            resource=resource,
+            rating=score
+        )
+
+    return redirect(
+        f'/resource/{resource_id}/'
     )
 from .models import User, Resource
