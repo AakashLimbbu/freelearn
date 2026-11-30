@@ -1,7 +1,6 @@
 from django.urls import path
 from . import views
-from django.conf import settings
-from django.conf.urls.static import static
+
 
 urlpatterns = [
     path('', views.home, name='home'),
@@ -53,6 +52,22 @@ path(
     'delete-resource/<int:resource_id>/',
     views.delete_resource,
     name='delete-resource'
+),
+path(
+    'save-resource/<int:resource_id>/',
+    views.save_resource,
+    name='save-resource'
+),
+
+path(
+    'saved-resources/',
+    views.saved_resources,
+    name='saved-resources'
+),
+path(
+    'remove-bookmark/<int:bookmark_id>/',
+    views.remove_bookmark,
+    name='remove-bookmark'
 ),
 ]
 

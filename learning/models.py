@@ -43,3 +43,15 @@ class Resource(models.Model):
 
     def __str__(self):
         return self.title
+
+class Bookmark(models.Model):
+
+    user_name = models.CharField(max_length=100)
+
+    resource = models.ForeignKey(
+        Resource,
+        on_delete=models.CASCADE
+    )
+
+    def __str__(self):
+        return self.user_name

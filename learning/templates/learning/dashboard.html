@@ -6,10 +6,68 @@ Dashboard
 
 {% block content %}
 
-<h1>Welcome {{ name }}</h1>
+<h1 class="fw-bold">
+    Welcome, {{ name }}
+</h1>
+
+{% if role == "Teacher" %}
+
+<p class="text-muted">
+    Teacher Dashboard
+</p>
+
+{% else %}
+
+<p class="text-muted">
+    Student Dashboard
+</p>
+
+{% endif %}
 
 <p>Role: {{ role }}</p>
+{% if role == "Teacher" %}
 
+<div class="row mt-4">
+
+    <div class="col-md-3">
+        <div class="card text-center bg-primary text-white">
+            <div class="card-body">
+                <h5>Uploaded</h5>
+                <h2>{{ uploaded_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center bg-success text-white">
+            <div class="card-body">
+                <h5>Approved</h5>
+                <h2>{{ approved_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center bg-warning text-dark">
+            <div class="card-body">
+                <h5>Pending</h5>
+                <h2>{{ pending_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center bg-danger text-white">
+            <div class="card-body">
+                <h5>Rejected</h5>
+                <h2>{{ rejected_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="mt-4"></div>
+{% endif %}
 <a href="/logout/" class="btn btn-danger">
     Logout
 </a>
@@ -29,10 +87,43 @@ Dashboard
 <a href="/resources/" class="btn btn-info">
     Browse Resources
 </a>
+<a href="/saved-resources/"
+   class="btn btn-secondary">
 
+   Saved Resources
+
+</a>
+{% if role == "Student" %}
+
+<div class="row mt-4">
+
+    <div class="col-md-4">
+
+        <div class="card text-center bg-info text-white">
+
+            <div class="card-body">
+
+                <h5>Saved Resources</h5>
+
+                <h2>{{ saved_count }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+{% if role == "Teacher" %}
 <a href="/admin-resources/" class="btn btn-warning">
     Admin Panel
 </a>
+{% endif %}
+
 
 <div class="card p-4 mt-4">
     <h3>Quick Actions</h3>

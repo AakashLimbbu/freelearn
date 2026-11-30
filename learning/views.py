@@ -1,6 +1,41 @@
 from django.shortcuts import render, redirect
 from django.shortcuts import render
 
+
+from .models import Bookmark
+def save_resource(request, resource_id):
+
+    resource = Resource.objects.get(
+        id=resource_id
+    )
+
+    bookmark_exists = Bookmark.objects.filter(
+        user_name=request.session.get('user_name'),
+        resource=resource
+    ).exists()
+
+    if not bookmark_exists:
+
+        Bookmark.objects.create(
+            user_name=request.session.get('user_name'),
+            resource=resource
+        )
+
+    return redirect('/resources/')
+def saved_resources(request):
+
+    bookmarks = Bookmark.objects.filter(
+        user_name=request.session.get('user_name')
+    )
+
+    return render(
+        request,
+        'learning/saved_resources.html',
+        {
+            'bookmarks': bookmarks
+        }
+    )
+    
 def dashboard(request):
 
     if not request.session.get('user_id'):
@@ -8,10 +43,44 @@ def dashboard(request):
 
     name = request.session.get('user_name')
     role = request.session.get('role')
+    saved_count = Bookmark.objects.filter(
+    user_name=name
+).count()
+
+    uploaded_count = 0
+    approved_count = 0
+    pending_count = 0
+    rejected_count = 0
+
+    if role == "Teacher":
+
+        uploaded_count = Resource.objects.filter(
+            uploaded_by=name
+        ).count()
+
+        approved_count = Resource.objects.filter(
+            uploaded_by=name,
+            status='approved'
+        ).count()
+
+        pending_count = Resource.objects.filter(
+            uploaded_by=name,
+            status='pending'
+        ).count()
+
+        rejected_count = Resource.objects.filter(
+            uploaded_by=name,
+            status='rejected'
+        ).count()
 
     context = {
         'name': name,
-        'role': role
+        'role': role,
+        'uploaded_count': uploaded_count,
+        'approved_count': approved_count,
+        'pending_count': pending_count,
+        'saved_count': saved_count,
+        'rejected_count': rejected_count
     }
 
     return render(
@@ -226,4 +295,16 @@ def delete_resource(request, resource_id):
 
     return redirect('/my-resources/')
 
+def remove_bookmark(request, bookmark_id):
+
+    bookmark = Bookmark.objects.get(
+        id=bookmark_id
+    )
+
+    if bookmark.user_name != request.session.get('user_name'):
+        return redirect('/saved-resources/')
+
+    bookmark.delete()
+
+    return redirect('/saved-resources/')
 from .models import User, Resource
