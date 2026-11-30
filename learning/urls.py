@@ -69,5 +69,10 @@ path(
     views.remove_bookmark,
     name='remove-bookmark'
 ),
+path(
+    'profile/',
+    views.profile,
+    name='profile'
+),
 ]
 

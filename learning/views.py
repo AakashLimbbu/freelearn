@@ -307,4 +307,20 @@ def remove_bookmark(request, bookmark_id):
     bookmark.delete()
 
     return redirect('/saved-resources/')
+def profile(request):
+
+    if not request.session.get('user_id'):
+        return redirect('/login/')
+
+    user = User.objects.get(
+        id=request.session.get('user_id')
+    )
+
+    return render(
+        request,
+        'learning/profile.html',
+        {
+            'user': user
+        }
+    )
 from .models import User, Resource
