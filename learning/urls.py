@@ -79,5 +79,10 @@ path(
     views.rate_resource,
     name='rate-resource'
 ),
+path(
+    'top-rated/',
+    views.top_rated_resources,
+    name='top-rated'
+)
 ]
 

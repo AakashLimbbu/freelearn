@@ -1,8 +1,8 @@
 from django.shortcuts import render, redirect
 from django.shortcuts import render
 from django.db.models import Avg
-
 from .models import Bookmark, Rating
+
 def save_resource(request, resource_id):
 
     resource = Resource.objects.get(
@@ -358,5 +358,40 @@ def rate_resource(request, resource_id, score):
 
     return redirect(
         f'/resource/{resource_id}/'
+    )
+def top_rated_resources(request):
+
+    resources = Resource.objects.filter(
+        status='approved'
+    )
+
+    top_resources = []
+
+    for resource in resources:
+
+        average = Rating.objects.filter(
+            resource=resource
+        ).aggregate(
+            Avg('rating')
+        )['rating__avg']
+
+        if average:
+
+            top_resources.append({
+                'resource': resource,
+                'rating': round(average, 1)
+            })
+
+    top_resources.sort(
+        key=lambda x: x['rating'],
+        reverse=True
+    )
+
+    return render(
+        request,
+        'learning/top_rated_resources.html',
+        {
+            'top_resources': top_resources
+        }
     )
 from .models import User, Resource
