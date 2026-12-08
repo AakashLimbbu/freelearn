@@ -69,3 +69,17 @@ class Rating(models.Model):
 
     def __str__(self):
         return str(self.rating)
+
+class Comment(models.Model):
+
+    user_name = models.CharField(max_length=100)
+
+    resource = models.ForeignKey(
+        Resource,
+        on_delete=models.CASCADE
+    )
+
+    comment= models.TextField()
+
+    def __str__(self):
+        return self.user_name

@@ -83,6 +83,11 @@ path(
     'top-rated/',
     views.top_rated_resources,
     name='top-rated'
-)
+),
+path(
+    'add-comment/<int:resource_id>/',
+    views.add_comment,
+    name='add-comment'
+),
 ]
 

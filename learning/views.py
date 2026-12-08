@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from django.shortcuts import render
 from django.db.models import Avg
-from .models import Bookmark, Rating
+from .models import Bookmark, Comment, Rating
 
 def save_resource(request, resource_id):
 
@@ -265,12 +265,17 @@ def resource_detail(request, resource_id):
         Avg('rating')
     )['rating__avg']
 
+    comments = Comment.objects.filter(
+        resource=resource
+    )
+
     return render(
         request,
         'learning/resource_detail.html',
         {
             'resource': resource,
-            'average_rating': average_rating
+            'average_rating': average_rating,
+            'comments': comments
         }
     )
 def edit_resource(request, resource_id):
@@ -394,4 +399,25 @@ def top_rated_resources(request):
             'top_resources': top_resources
         }
     )
+
+def add_comment(request, resource_id):
+    resource = Resource.objects.get(
+        id=resource_id
+    )
+    if request.method == "POST":
+
+        Comment.objects.create(
+            user_name=request.session.get(
+                'user_name'
+            ),
+            resource=resource,
+            comment=request.POST.get(
+                'comment'
+            )
+        )
+        return redirect(
+            f'/resource/{resource_id}/'
+        )
+
+
 from .models import User, Resource
