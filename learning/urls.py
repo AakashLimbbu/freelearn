@@ -95,5 +95,10 @@ path(
     views.view_resource,
     name='view-resource'
 ),
+path(
+    'most-viewed/',
+    views.most_viewed_resources,
+    name='most-viewed'
+),
 ]
 

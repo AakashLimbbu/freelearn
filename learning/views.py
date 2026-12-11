@@ -434,4 +434,17 @@ def resource_detail(request, resource_id):
             'comments': comments
         }
     )
+
+def most_viewed_resources(required):
+
+    resources = Resource.objects.filter(
+        status='approved'
+    ).order_by('-views')[:10]
+    return render(
+        required,
+        'learning/most_viewed_resources.html',
+        {
+            'resources': resources
+        }
+    )
 from .models import User, Resource
