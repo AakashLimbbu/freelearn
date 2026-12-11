@@ -253,31 +253,7 @@ def reject_resource(request, resource_id):
     resource.save()
 
     return redirect('/admin-resources/')
-def resource_detail(request, resource_id):
 
-    resource = Resource.objects.get(
-        id=resource_id
-    )
-
-    average_rating = Rating.objects.filter(
-        resource=resource
-    ).aggregate(
-        Avg('rating')
-    )['rating__avg']
-
-    comments = Comment.objects.filter(
-        resource=resource
-    )
-
-    return render(
-        request,
-        'learning/resource_detail.html',
-        {
-            'resource': resource,
-            'average_rating': average_rating,
-            'comments': comments
-        }
-    )
 def edit_resource(request, resource_id):
 
     resource = Resource.objects.get(id=resource_id)
@@ -419,5 +395,43 @@ def add_comment(request, resource_id):
             f'/resource/{resource_id}/'
         )
 
+def view_resource(request, resource_id):
 
+    resource = Resource.objects.get(
+        id=resource_id
+    )
+
+    resource.views += 1
+
+    resource.save()
+
+    return redirect(
+        resource.resource_file.url
+    )
+
+def resource_detail(request, resource_id):
+
+    resource = Resource.objects.get(
+        id=resource_id
+    )
+
+    average_rating = Rating.objects.filter(
+        resource=resource
+    ).aggregate(
+        Avg('rating')
+    )['rating__avg']
+
+    comments = Comment.objects.filter(
+        resource=resource
+    )
+
+    return render(
+        request,
+        'learning/resource_detail.html',
+        {
+            'resource': resource,
+            'average_rating': average_rating,
+            'comments': comments
+        }
+    )
 from .models import User, Resource

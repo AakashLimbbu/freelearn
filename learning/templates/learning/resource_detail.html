@@ -13,6 +13,13 @@
     {{ average_rating }}
 
 </p>
+<p>
+
+    <strong>Views:</strong>
+
+    {{ resource.views }}
+
+</p>
 
 <div class="container mt-5">
 
@@ -40,7 +47,7 @@
             {{ resource.uploaded_by }}
         </p>
 
-        <a href="{{ resource.file_link }}"
+        <a href="/view-resource/{{ resource.id }}/"
            target="_blank"
            class="btn btn-success">
 

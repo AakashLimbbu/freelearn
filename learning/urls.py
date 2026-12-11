@@ -89,5 +89,11 @@ path(
     views.add_comment,
     name='add-comment'
 ),
+
+path(
+    'view-resource/<int:resource_id>/',
+    views.view_resource,
+    name='view-resource'
+),
 ]
 
